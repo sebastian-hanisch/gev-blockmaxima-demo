@@ -1,7 +1,7 @@
 """GEV-Kern: Verteilungsfunktion, Pegel, negative Log-Likelihood, L-Momente und ihre Rückrechnung. Nur Standardbibliothek und numpy (kein scipy in der App).
 
 Vorzeichen-Konvention der Linie: ξ > 0 Fréchet-Typ, ξ = 0 Gumbel, ξ < 0 Weibull-Typ (oberer Endpunkt μ - σ/ξ).
-`scipy.stats.genextreme` hat c = -ξ; Hosking schreibt k = -ξ. Hier steht überall ξ; der Test `tests/test_oracle_gev.py` prüft gegen scipy mit c = -ξ.
+`scipy.stats.genextreme` hat c = -ξ. Hier steht überall ξ; der Test `tests/test_oracle_gev.py` prüft gegen scipy mit c = -ξ.
 G(x) = exp(-[1 + ξ (x - μ)/σ]^(-1/ξ)) auf 1 + ξ (x - μ)/σ > 0, ξ = 0 als Grenzwert exp(-exp(-(x - μ)/σ)).
 Pegel zur Überschreitungswahrscheinlichkeit p je Block: x_p = μ + σ/ξ ((-ln(1 - p))^(-ξ) - 1)."""
 
@@ -31,7 +31,7 @@ def gev_cdf(x, mu, sigma, xi):
 
 
 def pegel(p, mu, sigma, xi):
-    """Pegel (Wiederkehrwert) zur Überschreitungswahrscheinlichkeit p je Block, 0 < p < 1 (Coles 2001, Gl. 3.4)."""
+    """Pegel (Wiederkehrwert) zur Überschreitungswahrscheinlichkeit p je Block, 0 < p < 1 (Gilleland und Katz 2016, Gl. 4)."""
     with np.errstate(divide="ignore", over="ignore"):
         y = -np.log1p(-np.asarray(p, float))
         if abs(xi) < XI_GUMBEL:
@@ -128,7 +128,7 @@ def xi_from_tau3(t3, lo=KLAMMER_LO, hi=KLAMMER_HI):
 
 
 def xi_from_tau3_hosking(t3):
-    """Hosking-Näherung (Hosking/Wallis/Wood 1985, nach Zusammenfassung): k = 7,8590 c + 2,9554 c², c = 2/(3 + τ3) - ln 2/ln 3; ξ = -k."""
+    """Hosking-Näherung (Hosking/Wallis/Wood 1985, zitiert nach Kinsvater/Deiters/Fried, arXiv:1701.06455, Gl. 19): k = 7,8590 c + 2,9554 c², c = 2/(3 + τ3) - ln 2/ln 3; ξ = -k."""
     c = 2 / (3 + t3) - math.log(2) / math.log(3)
     return -(7.8590 * c + 2.9554 * c * c)
 

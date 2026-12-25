@@ -1,7 +1,7 @@
 """Orakel der GEV-Kernroutinen: andere Rechenwege (scipy nur hier), `scipy.stats.genextreme` mit **c = −ξ** (die App hat kein scipy).
 
 (a) Likelihood, Quantilfunktion und Pegel gegen scipy und Bisektion; (b) eigene ML (nur numpy) gegen `genextreme.fit` (mindestens so tiefes Minimum) und Gumbel-ML gegen `gumbel_r.fit`;
-(c) L-Momente: Populationswerte gegen scipy-Quadratur, Stichprobenwerte gegen Paar- und Tripel-Aufzählung; (d) Literaturtest Coles (3.4)."""
+(c) L-Momente: Populationswerte gegen scipy-Quadratur, Stichprobenwerte gegen Paar- und Tripel-Aufzählung; (d) Literaturtest Gilleland und Katz (2016), Gl. (4)."""
 
 import itertools
 import math

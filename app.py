@@ -215,7 +215,7 @@ with g2:
     st.markdown("**Die Likelihood ohne Grenze** (Handbeispiel, drei Werte 1, 2, 3, σ = 1)")
     st.plotly_chart(V.fig_nll_unbounded(), width="stretch", key="nll_unbounded")
     st.caption("Für ξ < −1 sinkt die negative Log-Likelihood ohne untere Grenze, wenn der Endpunkt je Zehnerpotenz näher an den größten Wert rückt: zuletzt um (1 + 1/ξ)·ln 10 (ξ = −1,5: 0,7675; ab Abstand 10⁻³ weniger als 0,02 daneben); deshalb die Nebenbedingung ξ ≥ −1, eine Wahl dieser Demo. Bei ξ = −0,8 steigt sie.")
-st.caption("Bekannt ist, dass ML für ξ ≤ −0,5 irregulär wird (Smith 1985, nach Coles 2001, S. 55); hier steht nur der gemessene Befund, ohne Erklärung des Randes.")
+st.caption("Die asymptotische Normalität der ML-Schätzung ist für ξ > −0,5 bewiesen (Bücher und Segers, 2017); für ξ ≤ −0,5 gilt dieser Satz nicht. Hier steht nur der gemessene Befund, ohne Erklärung des Randes.")
 
 st.markdown("---")
 

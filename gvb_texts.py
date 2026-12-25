@@ -29,7 +29,7 @@ INTRO = """
 Aus den **Maxima von Blöcken** lässt sich der Rand einer Verteilung schätzen: Man teilt eine Reihe von **N = 18 000** unabhängigen Beobachtungen in Blöcke der Länge **b**, behält je Block das
 Maximum und passt an die **m = N/b Block-Maxima** eine **GEV** (verallgemeinerte Extremwertverteilung) mit den Parametern (μ, σ, ξ) an. Gefragt ist der **Pegel**: der Wert, den eine Beobachtung nur mit der
 Wahrscheinlichkeit q = 1/(2N) überschreitet, also im Mittel einmal in der doppelten Reihe. Die **Wahrheit** ist der exakte Pegel der erzeugenden Verteilung: F^b des Blocks bei den Quellen mit Einzelbeobachtungen, die erzeugende GEV bei „Exakte GEV“ (Experimente 2, 3 und 5); die Quellen sind **ausgedacht**
-(Lehrbuch/Abstract: sie sagen nichts über Logistik, Lager oder Hafen). Vier Fragen: Was schätzt die Anpassung, wie viele Blöcke braucht ξ̂, wo versagt sie, und welche Blockgröße ist am besten?
+und sagen nichts über Logistik, Lager oder Hafen. Vier Fragen: Was schätzt die Anpassung, wie viele Blöcke braucht ξ̂, wo versagt sie, und welche Blockgröße ist am besten?
 
 Weiter unten: die Experimente **🔬 1 bis 5**, **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
@@ -43,7 +43,7 @@ HOW = """
 
 CONVENTIONS = """
 **Konvention und Begriffe.** ξ > 0 Fréchet-Typ, ξ = 0 Gumbel, ξ < 0 Weibull-Typ mit oberem Endpunkt μ − σ/ξ. `scipy.stats.genextreme` hat **c = −ξ** (in dieser Demo steht scipy nur in den Tests);
-Hosking schreibt k = −ξ. **Pegel** heißt der Wiederkehrwert, der geschätzte Wert zu einer Überschreitungswahrscheinlichkeit; der Extremwertindex ξ ist etwas anderes als der Extremalindex θ (θ kommt hier nicht vor).
+**Pegel** heißt der Wiederkehrwert, der geschätzte Wert zu einer Überschreitungswahrscheinlichkeit; der Extremwertindex ξ ist etwas anderes als der Extremalindex θ (θ kommt hier nicht vor).
 **Zähleinheiten:** m Block-Maxima je Anpassung, b Beobachtungen je Block, N Beobachtungen je Reihe, **Läufe** unabhängige Wiederholungen einer ganzen Reihe.
 """
 
@@ -80,7 +80,7 @@ $$x_p=\mu+\frac{\sigma}{\xi}\Big((-\ln(1-p))^{-\xi}-1\Big),\qquad x_p=\mu-\sigma
 
 **Negative Log-Likelihood** mit $t_i=1+\xi(x_i-\mu)/\sigma>0$:
 $$\ell(\mu,\sigma,\xi)=m\ln\sigma+\Big(1+\frac1\xi\Big)\sum_i\ln t_i+\sum_i t_i^{-1/\xi},\qquad \xi\ge -1 \text{ (Nebenbedingung dieser Demo)}.$$
-Für $\xi<-1$ ist $\ell$ nach unten unbeschränkt, wenn der Endpunkt an das größte $x_i$ heranrückt (Smith 1985, nach Coles 2001, S. 55; Regularität: $\xi>-0{,}5$ regulär).
+Für $\xi<-1$ ist $\ell$ nach unten unbeschränkt, wenn der Endpunkt an das größte $x_i$ heranrückt (Handbeispiel in Experiment 3). Dass die ML-Schätzung asymptotisch normalverteilt ist, ist für $\xi>-0{,}5$ bewiesen (Bücher und Segers, 2017).
 
 **L-Momente.** Mit $b_r=\frac1m\sum_j \binom{j-1}{r}\big/\binom{m-1}{r}\,x_{(j)}$ ist $l_1=b_0$, $l_2=2b_1-b_0$, $l_3=6b_2-6b_1+b_0$, $\tau_3=l_3/l_2$ (braucht $m\ge3$). Mit $k=-\xi$:
 $$\tau_3=\frac{2(1-3^{-k})}{1-2^{-k}}-3,\qquad \sigma=\frac{l_2\,k}{(1-2^{-k})\,\Gamma(1+k)},\qquad \mu=l_1-\sigma\,\frac{1-\Gamma(1+k)}{k}.$$
@@ -89,8 +89,9 @@ $\tau_3$ wächst streng mit $\xi$; $\hat\xi$ folgt aus $\tau_3$ **exakt** (Bisek
 **Block-Bias.** Die Block-Maxima haben die Verteilung $F^b$ (exakt), nicht eine GEV; der Populations-Bias ist $\ln V$ der ML-Anpassung an $F^b$ im Grenzwert $m\to\infty$ (Quadratur mit 20 000 Quantilknoten),
 nur wo er ein Grenzwert ist ($\xi_{\text{pop}}\ge0$). Es gilt $\text{lnRMSE}^2=\text{Bias}^2+\text{SD}^2$ in jeder Zelle.
 
-**Literatur.** Coles (2001), Kap. 3 (GEV, Pegel, Blockgröße; gelesen). Embrechts, Klüppelberg, Mikosch (1997), 6.3 (gelesen). Smith (1985), Hosking/Wallis/Wood (1985), Hosking (1990), Cunnane (1978), Fisher/Tippett (1928):
-nicht im Original gelesen, Befunde daraus „nach Zusammenfassung, ungeprüft“. Die Näherung von Hosking für ξ̂ aus τ₃ ist hier nur als Start der ML-Anpassung benutzt.
+**Literatur.** Gilleland und Katz (2016), *Journal of Statistical Software* 72 (8), Gl. (2) bis (4): GEV und Pegel. Bücher und Segers (2017), *Extremes* 20
+([arXiv:1601.05702](https://arxiv.org/abs/1601.05702)): asymptotische Normalität der ML-Schätzung. Die Näherung für ξ̂ aus τ₃ (nach Hosking, Wallis und Wood 1985, zitiert nach Kinsvater, Deiters und Fried,
+[arXiv:1701.06455](https://arxiv.org/abs/1701.06455), Gl. 19) ist hier nur als Start der ML-Anpassung benutzt.
 """
 
 SOURCE_NOTES = {

@@ -33,12 +33,12 @@ def _build():
     f["m10_median"] = " / ".join(d3(_c(xi, 10)["ml"]["xi"]["median"]) for xi in (0.0, 0.2, 0.5))
     f["m10_iqr"] = " / ".join(d3(_c(xi, 10)["ml"]["xi"]["iqr_sd"]) for xi in (0.0, 0.2, 0.5))
     f["m10_max"] = de(max(_c(xi, 10)["ml"]["xi"]["max"] for xi in (0.0, 0.2, 0.5)), 1)
-    six = (-0.9, -0.6, -0.3, 0.0, 0.2, 0.5)
-    kleiner = lambda m: sum(1 for xi in six if _c(xi, m)["lm_klammer"]["xi"]["sd"] < _c(xi, m)["ml"]["xi"]["sd"])
-    f["lm_kleiner_m_le_20"] = f"{kleiner(10) + kleiner(20)} von 12"
-    f["lm_kleiner_m100"] = f"{kleiner(100)} von 6"
-    f["ausnahmen_m_le_20"] = "ξ = −0,9 bei m = 10 und m = 20"
-    assert [(xi, m) for xi in six for m in (10, 20) if not _c(xi, m)["lm_klammer"]["xi"]["sd"] < _c(xi, m)["ml"]["xi"]["sd"]] == [(-0.9, 10), (-0.9, 20)]
+    formen = (-0.9, -0.8, -0.6, -0.3, 0.0, 0.2, 0.5)          # alle eingefrorenen Formen mit m = 10, 20 und 100
+    kleiner = lambda m: sum(1 for xi in formen if _c(xi, m)["lm_klammer"]["xi"]["sd"] < _c(xi, m)["ml"]["xi"]["sd"])
+    f["lm_kleiner_m_le_20"] = f"{kleiner(10) + kleiner(20)} von 14"
+    f["lm_kleiner_m100"] = f"{kleiner(100)} von 7"
+    f["ausnahmen_m_le_20"] = "ξ = −0,9 und −0,8 bei m = 10 und m = 20"
+    assert [(xi, m) for xi in formen for m in (10, 20) if not _c(xi, m)["lm_klammer"]["xi"]["sd"] < _c(xi, m)["ml"]["xi"]["sd"]] == [(-0.9, 10), (-0.9, 20), (-0.8, 10), (-0.8, 20)]
     f["rand_06"] = " / ".join(pct(_c(-0.6, m)["ml"]["rand"]["anteil"]) for m in (10, 20, 50))
     f["rand_09"] = " / ".join(pct(_c(-0.9, m)["ml"]["rand"]["anteil"]) for m in (10, 20, 50, 100))
     lo1, hi1, lo2, hi2 = EV.lm_endpoint_range()
@@ -83,11 +83,13 @@ def _build():
     f["b180_360"] = f"bei b = 180 ({d3(blk('Vehikel B', 180)['ln_rmse'])} gegen {d3(blk('Vehikel B', 360)['ln_rmse'])} bei b = 360)"
     f["n60_rmse"] = f"praktisch gleich bei b = 60 ({d3(blk('Normal', 60)['ln_rmse'])};"
     f["e6_gumbel_bias"] = f"Gumbel mit festem ξ = 0 dort {de(blk('Exponential', 6, 'gumbel')['bias_ln'], 3)}"
-    f["pop_e360"] = f"Exponentialquelle und b = 360: {de(PO.population_bias('Exponential', 360)['ln_v'], 4)} in ln"
+    f["pop_e360"] = f"bis {de(PO.population_bias('Exponential', 360)['ln_v'], 4)} (b = 360)"
     f["pop_b360"] = f"noch {de(PO.population_bias('Vehikel B', 360)['ln_v'], 3)}"
     f["n_logit_hi"] = " / ".join(de(PO.population_bias_logit("Normal", 6, S_)[0], 3) for S_ in (60.0, 100.0, 200.0, 400.0))
     f["b_sd_monoton"] = "monoton" if all(blk("Vehikel B", C.BLOCKS[i])["sd_ln"] < blk("Vehikel B", C.BLOCKS[i + 1])["sd_ln"] for i in range(6)) else "nicht monoton"
     pb = {b: PO.population_bias("Vehikel B", b)["ln_v"] for b in C.BLOCKS}
+    f["pop_b6_b12"] = f"von {de(pb[6], 2)} (b = 6) auf {de(pb[12], 2)} (b = 12)"
+    f["pop_e6_b6"] = f"von {de(PO.population_bias('Exponential', 6)['ln_v'], 2)} (b = 6)"
     f["pop_b12"] = f"{de(math.exp(pb[12]), 2)}"
     f["pop_b12_pct"] = f"{de(100 * (math.exp(pb[12]) - 1), 0)} %"
     f["pop_b30"] = f"{de(100 * (math.exp(pb[30]) - 1), 0)} %"

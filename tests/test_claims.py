@@ -7,6 +7,8 @@ from pathlib import Path
 
 from claims_fragmente import build
 
+import gvb_constants as C
+import gvb_population as PO
 import gvb_texts as T
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,8 +23,16 @@ def test_jeder_messbaustein_steht_woertlich_in_der_readme():
 def test_baustein_zaehlung_stimmt_mit_den_tabellen_ueberein():
     """Die Zählungen, die die README nennt, sind aus den Zellen gerechnet (nicht von Hand): hier die Kontrolle der Werte, die die README als Aussage mit Bedingung nennt."""
     f = build()
-    assert f["lm_kleiner_m_le_20"] == "10 von 12" and f["lm_kleiner_m100"] == "0 von 6" and f["n_gumbel_better"] == "1 von 7" and f["e_gumbel_better"] == "7 von 7"
+    assert f["lm_kleiner_m_le_20"] == "10 von 14" and f["lm_kleiner_m100"] == "0 von 7" and f["n_gumbel_better"] == "1 von 7" and f["e_gumbel_better"] == "7 von 7"
     assert f["n_best"] == "b = 30" and f["b_best"].startswith("b = 6 ") and f["pop_b12_pct"] == "67 %" and f["pop_14"].startswith("14 von 14")
+
+
+def test_block_bias_im_grenzwert_faellt_bei_exponential_und_steigt_bei_vehikel_b_zuerst():
+    """README „Warum dieses Problem“: größere Blöcke senken den Block-Bias nicht bei jeder Quelle in jeder Stufe."""
+    e = [PO.population_bias("Exponential", b)["ln_v"] for b in C.BLOCKS]
+    v = [PO.population_bias("Vehikel B", b)["ln_v"] for b in C.BLOCKS]
+    assert all(a > b > 0 for a, b in zip(e, e[1:]))
+    assert v[0] < v[1] and all(a > b > 0 for a, b in zip(v[1:], v[2:]))
 
 
 def _test_funktionen():
