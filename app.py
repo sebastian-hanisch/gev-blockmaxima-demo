@@ -72,6 +72,17 @@ with st.container(key="kopf"):
     st.title("📈 GEV an Blockmaxima: wie viel eine kurze Reihe verrät")
 st.markdown(T.INTRO)
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wie-schlimm-wird-es-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Manchmal will man wissen, wie groß ein Wert werden kann, der seltener ist als alles, was man bisher gemessen hat. Ein üblicher Weg ist, die lange Reihe in gleich lange Abschnitte zu teilen, aus jedem nur den höchsten Wert zu behalten und an diese Höchstwerte eine Kurve anzupassen. Die Demo zeigt, wie gut das gelingt, wenn die Wahrheit bekannt ist, weil die Messreihen erfunden sind. Kurze Abschnitte liefern viele Höchstwerte, die oft nichts Besonderes sind; lange Abschnitte liefern echte Spitzen, aber wenige. Aus wenigen Höchstwerten lässt sich auch schlecht ablesen, ob es eine Obergrenze gibt. Deshalb kann eine abgelesene Marke deutlich daneben liegen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wie-schlimm-wird-es-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Block-Maxima-Methode", expanded=True):
     st.markdown(T.HOW)
 
@@ -293,6 +304,22 @@ st.info(T.VEHIKEL_TEXT)
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wie-schlimm-wird-es-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die Höchstwerte gleich langer Blöcke, gesucht sind die drei Parameter einer Extremwertverteilung und daraus der Wert, den eine Beobachtung nur selten überschreitet.
+
+| Symbol | Bedeutung |
+|---|---|
+| $m,\,b,\,N$ | Zahl der Block-Maxima, Beobachtungen je Block, Beobachtungen insgesamt |
+| $x_1,\dots,x_m$ | die Block-Maxima |
+| $\mu,\,\sigma,\,\xi$ | Lage, Skala und Form der angepassten Verteilung |
+| $x_p$ | Pegel: der Wert, den ein Block-Maximum mit Wahrscheinlichkeit $p$ überschreitet |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wie-schlimm-wird-es-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(T.FORMULAS)
 
 st.markdown("---")
